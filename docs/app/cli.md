@@ -4,20 +4,21 @@ Formulavize can render a `.fiz` recipe to a file without a browser. The CLI
 compiles the recipe and hands the DAG to the renderer the recipe itself selects,
 so a file renders from the terminal exactly as it draws in the app.
 
-## Running It
+## Installing
 
-The CLI is run from the `formulavize` package:
+The CLI is published as
+[`@formulavize/cli-formulavize`](https://www.npmjs.com/package/@formulavize/cli-formulavize),
+which installs the `fviz` command. It needs Node 26 or newer.
 
 ```sh
-pnpm cli recipe.fiz
+pnpm add -g @formulavize/cli-formulavize
+fviz --help
 ```
 
-It is not published as a standalone binary; `pnpm cli` runs
-`src/cli/cliMain.ts` through `tsx`. The program identifies itself as `fviz` in
-its own help output:
+## Running It
 
 ```sh
-pnpm cli --help
+fviz recipe.fiz
 ```
 
 ## Usage
@@ -40,19 +41,19 @@ fviz [options] <input.fiz>
 Render to `recipe.png` in the current directory:
 
 ```sh
-pnpm cli recipe.fiz
+fviz recipe.fiz
 ```
 
 Render a dark, double-scale SVG to a chosen path:
 
 ```sh
-pnpm cli recipe.fiz -o out/graph.svg --theme dark --scale 2
+fviz recipe.fiz -o out/graph.svg --theme dark --scale 2
 ```
 
 The format follows the output extension, so this writes a JPG:
 
 ```sh
-pnpm cli recipe.fiz -o graph.jpg
+fviz recipe.fiz -o graph.jpg
 ```
 
 Dump the DAG as text with the `minimal` renderer, selected by the recipe itself:
@@ -65,7 +66,7 @@ y = g(x)
 ```
 
 ```sh
-pnpm cli summary.fiz        # writes summary.txt
+fviz summary.fiz        # writes summary.txt
 ```
 
 ## How the Format Is Chosen

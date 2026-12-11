@@ -13,6 +13,7 @@
   "author": "anthologen",
   "license": "ISC",
   "devDependencies": {
+    "swetrix": "^4.8.0",
     "vitepress": "2.0.0-alpha.20"
   }
 }

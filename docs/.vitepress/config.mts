@@ -1,6 +1,10 @@
 import { defineConfig } from 'vitepress'
+import { noscriptPixel } from './swetrix'
 
 export default defineConfig({
+  // Swetrix's no-JS pixel, in <body> on every built page. The tracker itself
+  // is initialised in theme/index.ts.
+  transformHtml: (code) => code.replace('</body>', `${noscriptPixel}</body>`),
   title: "Formulavize",
   description: "Visual workflow editor for the fiz DSL",
   head: [
